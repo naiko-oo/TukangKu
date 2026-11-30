@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daftar Akun - TukangKu</title>
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <link rel="stylesheet" href="../assets/css/register.css" />
+  <script src="../assets/js/validation.js" defer></script>
+  <script src="../assets/js/register.js" defer></script>
+</head>
+<body>
+  <main class="auth-container">
+    <h1>Daftar Akun</h1>
+    <form id="register-form" action="register_process.php" method="POST" novalidate>
+      <div class="form-group">
+        <label for="name">Nama Lengkap</label>
+        <input type="text" id="name" name="name" required autocomplete="name" />
+        <span class="error" aria-live="polite"></span>
+      </div>
+      <div class="form-group">
+        <label for="email">Surel</label>
+        <input type="email" id="email" name="email" required autocomplete="email" />
+        <span class="error" aria-live="polite"></span>
+      </div>
+      <div class="form-group">
+        <label for="password">Kata Sandi</label>
+        <input type="password" id="password" name="password" required autocomplete="new-password" />
+        <button type="button" class="toggle-pass" aria-label="Tampilkan kata sandi">👁️</button>
+        <span class="error" aria-live="polite"></span>
+      </div>
+      <div class="form-group">
+        <label for="confirm_password">Konfirmasi Kata Sandi</label>
+        <input type="password" id="confirm_password" name="confirm_password" required autocomplete="new-password" />
+        <span class="error" aria-live="polite"></span>
+      </div>
+      <fieldset class="form-group">
+        <legend>Pilih Peran</legend>
+        <label><input type="radio" name="role" value="pelanggan" required /> Pelanggan</label>
+        <label><input type="radio" name="role" value="mitra" /> Mitra Tukang</label>
+        <span class="error" aria-live="polite"></span>
+      </fieldset>
+      <button type="submit" class="btn-primary">Daftar</button>
+    </form>
+    <p>Sudah punya akun? <a href="login.html">Masuk di sini</a></p>
+  </main>
+</body>
+</html>

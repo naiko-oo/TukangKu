@@ -1,0 +1,86 @@
+/* register.css – styling for the registration page */
+.auth-container {
+  max-width: 420px;
+  margin: 2rem auto;
+  padding: 1.5rem;
+  background: var(--color-surface, #fff);
+  border-radius: var(--radius-lg, 8px);
+  box-shadow: var(--shadow-md, 0 2px 8px rgba(0,0,0,.1));
+  text-align: center;
+}
+
+.auth-container h1 {
+  margin-bottom: 1.5rem;
+  color: var(--color-primary, #2c3e50);
+}
+
+.form-group {
+  margin-bottom: 1rem;
+  text-align: left;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: .3rem;
+  font-weight: 600;
+}
+
+.form-group input {
+  width: 100%;
+  padding: .5rem .75rem;
+  border: 1px solid #ccc;
+  border-radius: var(--radius-sm, 4px);
+  font-size: 1rem;
+}
+
+.form-group .toggle-pass {
+  position: absolute;
+  right: .75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+fieldset.form-group {
+  border: none;
+  padding: 0;
+}
+
+fieldset.form-group legend {
+  font-weight: 600;
+  margin-bottom: .5rem;
+}
+
+fieldset.form-group label {
+  display: block;
+  margin-bottom: .3rem;
+}
+
+.error {
+  color: var(--color-danger, #e74c3c);
+  font-size: .85rem;
+  height: 1em;
+  display: block;
+  margin-top: .2rem;
+}
+
+.btn-primary {
+  width: 100%;
+  padding: .75rem;
+  background: var(--color-primary, #2c3e50);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-sm, 4px);
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background: var(--color-primary-dark, #1a252f);
+}
+
+p {
+  margin-top: 1rem;
+}
