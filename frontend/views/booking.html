@@ -26,24 +26,19 @@
 
   <main class="main-content booking-page">
 
-    <!-- Tombol kembali -->
     <a href="dashboard.html" class="btn-back">&lt; Kembali ke Kategori</a>
 
     <div class="booking-layout">
 
-      <!-- INFO LAYANAN -->
+      <!-- INFO LAYANAN (diperbarui oleh JS) -->
       <div class="layanan-info card">
-        <div class="layanan-img" aria-label="Gambar layanan">
-          <div class="img-placeholder" aria-hidden="true">🖼️</div>
-        </div>
+        <div class="layanan-img" id="layanan-icon" aria-label="Ikon layanan">❄️</div>
         <div class="layanan-detail">
-          <h2 id="layanan-nama">Servis AC Cuci &amp; Perbaikan</h2>
-          <p><strong>Kategori:</strong> <span id="layanan-kategori">Elektronik</span></p>
-          <p><strong>Mitra:</strong> <span id="layanan-mitra">Budi Teknik</span></p>
-          <p><strong>Harga:</strong> <span id="layanan-harga">Rp 75.000</span></p>
-          <p class="layanan-deskripsi" id="layanan-deskripsi">
-            Layanan cuci AC, isi freon, dan perbaikan modul untuk segala merk AC rumahan.
-          </p>
+          <h2 id="layanan-nama">-</h2>
+          <p><strong>Kategori:</strong> <span id="layanan-kategori">-</span></p>
+          <p><strong>Mitra:</strong> <span id="layanan-mitra">-</span></p>
+          <p><strong>Harga:</strong> <span id="layanan-harga">-</span></p>
+          <p class="layanan-deskripsi" id="layanan-deskripsi">-</p>
         </div>
       </div>
 
@@ -55,46 +50,28 @@
           <div class="form-group">
             <label for="layanan-terpilih">Layanan Terpilih:</label>
             <select id="layanan-terpilih" name="layanan" required>
-              <option value="servis-ac-cuci">Servis AC Cuci &amp; Perbaikan (Tukang: Budi)</option>
-              <option value="servis-ac-freon">Isi Freon AC (Tukang: Budi)</option>
-              <option value="servis-ac-modul">Perbaikan Modul AC (Tukang: Budi)</option>
+              <!-- Diisi oleh JS berdasarkan kategori -->
             </select>
             <span class="error" aria-live="polite"></span>
           </div>
 
           <div class="form-group">
             <label for="tanggal">Pilih Tanggal:</label>
-            <input
-              type="date"
-              id="tanggal"
-              name="tanggal"
-              required
-              min=""
-              placeholder="DD / MM / YYYY"
-            />
+            <input type="date" id="tanggal" name="tanggal" required />
             <span class="error" aria-live="polite"></span>
           </div>
 
           <div class="form-group">
             <label for="alamat">Alamat Lengkap:</label>
-            <textarea
-              id="alamat"
-              name="alamat"
-              rows="3"
-              required
-              placeholder="Masukkan alamat rumah secara detail..."
-            ></textarea>
+            <textarea id="alamat" name="alamat" rows="3" required
+              placeholder="Masukkan alamat rumah secara detail..."></textarea>
             <span class="error" aria-live="polite"></span>
           </div>
 
           <div class="form-group">
-            <label for="deskripsi">Deskripsi Masalah / Catatan:</label>
-            <textarea
-              id="deskripsi"
-              name="deskripsi"
-              rows="4"
-              placeholder="Contoh: AC meneteskan air di bagian dalam ruangan dan kurang dingin."
-            ></textarea>
+            <label for="deskripsi-masalah">Deskripsi Masalah / Catatan:</label>
+            <textarea id="deskripsi-masalah" name="deskripsi" rows="4"
+              placeholder="Jelaskan masalah yang Anda alami..."></textarea>
           </div>
 
           <button type="submit" class="btn-primary btn-konfirmasi">
@@ -102,47 +79,237 @@
           </button>
         </form>
       </div>
-
     </div>
   </main>
 
-  <!-- FOOTER -->
   <footer class="footer">
     <p>&copy; 2026 TukangKu. Semua hak dilindungi.</p>
   </footer>
 
   <script>
-    // Set minimal tanggal adalah hari ini
-    const tanggalInput = document.getElementById('tanggal');
-    if (tanggalInput) {
+    // =====================================================
+    // DATA SETIAP KATEGORI
+    // =====================================================
+    const katalogKategori = {
+      'servis-ac': {
+        icon: '❄️',
+        kategori: 'Elektronik / AC',
+        layanan: [
+          {
+            id: 'ac-cuci',
+            nama: 'Servis AC Cuci & Perbaikan',
+            mitra: 'Budi Teknik',
+            harga: 'Rp 75.000',
+            deskripsi: 'Layanan cuci AC, isi freon, dan perbaikan modul untuk segala merk AC rumahan.',
+            placeholder: 'Contoh: AC meneteskan air di bagian dalam ruangan dan kurang dingin.'
+          },
+          {
+            id: 'ac-freon',
+            nama: 'Isi Freon AC',
+            mitra: 'Budi Teknik',
+            harga: 'Rp 50.000',
+            deskripsi: 'Pengisian freon AC rumah tangga (R22, R32, R410A) untuk semua merk dan kapasitas.',
+            placeholder: 'Contoh: AC tidak dingin meskipun sudah dinyalakan lama.'
+          },
+          {
+            id: 'ac-modul',
+            nama: 'Perbaikan Modul AC',
+            mitra: 'Rudi Elektronik',
+            harga: 'Rp 120.000',
+            deskripsi: 'Diagnosa dan perbaikan modul / PCB AC yang rusak, termasuk penggantian komponen.',
+            placeholder: 'Contoh: AC mati total / lampu indikator berkedip terus-menerus.'
+          },
+          {
+            id: 'ac-pasang',
+            nama: 'Pasang AC Baru',
+            mitra: 'Jaya AC Service',
+            harga: 'Rp 200.000',
+            deskripsi: 'Jasa pemasangan unit AC baru lengkap dengan instalasi pipa dan kabel listrik.',
+            placeholder: 'Contoh: Saya beli AC baru dan perlu dipasang di kamar lantai 2.'
+          }
+        ]
+      },
+      'servis-pipa': {
+        icon: '🔩',
+        kategori: 'Plumbing / Perpipaan',
+        layanan: [
+          {
+            id: 'pipa-bocor',
+            nama: 'Perbaikan Pipa Bocor',
+            mitra: 'Anton Plumbing',
+            harga: 'Rp 60.000',
+            deskripsi: 'Perbaikan pipa bocor di dalam maupun luar dinding, menggunakan material berkualitas.',
+            placeholder: 'Contoh: Ada rembesan air di dinding kamar mandi, pipa bocor.'
+          },
+          {
+            id: 'pipa-mampet',
+            nama: 'Bongkar Saluran Mampet',
+            mitra: 'Anton Plumbing',
+            harga: 'Rp 80.000',
+            deskripsi: 'Pembersihan saluran air mampet menggunakan alat khusus tanpa merusak pipa.',
+            placeholder: 'Contoh: Air di wastafel tidak mau mengalir dan tersumbat.'
+          },
+          {
+            id: 'pipa-pasang',
+            nama: 'Instalasi Pipa Baru',
+            mitra: 'Karya Pipa Jaya',
+            harga: 'Rp 150.000',
+            deskripsi: 'Pemasangan jalur pipa baru untuk kamar mandi, dapur, atau taman.',
+            placeholder: 'Contoh: Saya ingin menambah keran air baru di taman belakang.'
+          },
+          {
+            id: 'pipa-kran',
+            nama: 'Ganti Kran & Shower',
+            mitra: 'Karya Pipa Jaya',
+            harga: 'Rp 45.000',
+            deskripsi: 'Penggantian kran air, shower head, atau flush toilet yang rusak atau bocor.',
+            placeholder: 'Contoh: Kran kamar mandi terus menetes meski sudah ditutup rapat.'
+          }
+        ]
+      },
+      'kelistrikan': {
+        icon: '⚡',
+        kategori: 'Instalasi Listrik',
+        layanan: [
+          {
+            id: 'listrik-instalasi',
+            nama: 'Instalasi Listrik Rumah',
+            mitra: 'Dedi Elektrik',
+            harga: 'Rp 100.000',
+            deskripsi: 'Pemasangan instalasi listrik baru, penambahan stop kontak, dan jalur kabel di dalam rumah.',
+            placeholder: 'Contoh: Saya butuh tambahan stop kontak di ruang tamu dan kamar.'
+          },
+          {
+            id: 'listrik-panel',
+            nama: 'Perbaikan Panel / MCB',
+            mitra: 'Dedi Elektrik',
+            harga: 'Rp 90.000',
+            deskripsi: 'Penggantian MCB trip, perbaikan panel listrik, dan pemeriksaan keamanan instalasi.',
+            placeholder: 'Contoh: MCB sering turun sendiri ketika menggunakan peralatan elektronik.'
+          },
+          {
+            id: 'listrik-lampu',
+            nama: 'Pasang Lampu & Saklar',
+            mitra: 'Cahaya Terang Elektrik',
+            harga: 'Rp 55.000',
+            deskripsi: 'Pemasangan lampu, saklar, dan armature di berbagai titik dalam maupun luar ruangan.',
+            placeholder: 'Contoh: Lampu di kamar tidak menyala, saklar tidak berfungsi.'
+          },
+          {
+            id: 'listrik-grounding',
+            nama: 'Pasang Grounding Listrik',
+            mitra: 'Cahaya Terang Elektrik',
+            harga: 'Rp 130.000',
+            deskripsi: 'Pemasangan sistem grounding untuk melindungi peralatan elektronik dari tegangan lebih.',
+            placeholder: 'Contoh: Sering ada sengatan kecil saat menyentuh kulkas atau mesin cuci.'
+          }
+        ]
+      },
+      'pertukangan': {
+        icon: '🔨',
+        kategori: 'Pertukangan / Bangunan',
+        layanan: [
+          {
+            id: 'kayu-pintu',
+            nama: 'Perbaikan Pintu & Jendela',
+            mitra: 'Hendra Tukang',
+            harga: 'Rp 70.000',
+            deskripsi: 'Perbaikan engsel pintu, kusen jendela macet, pengecatan, dan penggantian kaca.',
+            placeholder: 'Contoh: Pintu kamar tidak bisa ditutup rapat, engselnya longgar.'
+          },
+          {
+            id: 'kayu-plafon',
+            nama: 'Perbaikan Plafon',
+            mitra: 'Hendra Tukang',
+            harga: 'Rp 110.000',
+            deskripsi: 'Perbaikan plafon retak, berlubang, atau mengganti plafon yang rusak akibat bocor.',
+            placeholder: 'Contoh: Plafon ruang tengah berlubang dan ada bekas bocor.'
+          },
+          {
+            id: 'kayu-keramik',
+            nama: 'Pasang / Ganti Keramik',
+            mitra: 'Maju Bangunan',
+            harga: 'Rp 95.000',
+            deskripsi: 'Pemasangan atau penggantian keramik lantai dan dinding yang retak atau terangkat.',
+            placeholder: 'Contoh: Beberapa keramik lantai kamar mandi sudah terangkat dan retak.'
+          },
+          {
+            id: 'kayu-cat',
+            nama: 'Pengecatan Dinding',
+            mitra: 'Maju Bangunan',
+            harga: 'Rp 85.000',
+            deskripsi: 'Jasa pengecatan ulang dinding interior maupun eksterior rumah dengan material berkualitas.',
+            placeholder: 'Contoh: Dinding ruang tamu sudah kusam dan ada jamur, ingin di-cat ulang.'
+          }
+        ]
+      }
+    };
+
+    // =====================================================
+    // LOGIKA UTAMA
+    // =====================================================
+    document.addEventListener('DOMContentLoaded', function () {
+
+      // Baca parameter URL ?kategori=
+      const params = new URLSearchParams(window.location.search);
+      const kategoriKey = params.get('kategori') || 'servis-ac';
+      const data = katalogKategori[kategoriKey] || katalogKategori['servis-ac'];
+
+      // Isi dropdown dengan layanan sesuai kategori
+      const selectEl = document.getElementById('layanan-terpilih');
+      data.layanan.forEach((item, idx) => {
+        const opt = document.createElement('option');
+        opt.value = item.id;
+        opt.textContent = item.nama + ' (Mitra: ' + item.mitra + ')';
+        if (idx === 0) opt.selected = true;
+        selectEl.appendChild(opt);
+      });
+
+      // Fungsi update panel kiri
+      function updateInfoPanel(item) {
+        document.getElementById('layanan-icon').textContent    = data.icon;
+        document.getElementById('layanan-nama').textContent    = item.nama;
+        document.getElementById('layanan-kategori').textContent = data.kategori;
+        document.getElementById('layanan-mitra').textContent   = item.mitra;
+        document.getElementById('layanan-harga').textContent   = item.harga;
+        document.getElementById('layanan-deskripsi').textContent = item.deskripsi;
+        document.getElementById('deskripsi-masalah').placeholder = item.placeholder;
+      }
+
+      // Tampilkan layanan pertama saat halaman dibuka
+      updateInfoPanel(data.layanan[0]);
+
+      // Update panel kiri setiap kali dropdown berubah
+      selectEl.addEventListener('change', function () {
+        const selected = data.layanan.find(item => item.id === this.value);
+        if (selected) updateInfoPanel(selected);
+      });
+
+      // Set minimal tanggal = hari ini
+      const tanggalInput = document.getElementById('tanggal');
       const today = new Date().toISOString().split('T')[0];
       tanggalInput.min = today;
-    }
 
-    // Validasi form booking sederhana
-    const bookingForm = document.getElementById('booking-form');
-    if (bookingForm) {
-      bookingForm.addEventListener('submit', function (e) {
+      // Validasi form saat submit
+      const form = document.getElementById('booking-form');
+      form.addEventListener('submit', function (e) {
         let valid = true;
-        const fields = bookingForm.querySelectorAll('[required]');
-        fields.forEach(field => {
-          const errorEl = field.nextElementSibling;
+        form.querySelectorAll('[required]').forEach(field => {
+          const errEl = field.nextElementSibling;
           if (!field.value.trim()) {
             valid = false;
             field.setAttribute('aria-invalid', 'true');
-            if (errorEl && errorEl.classList.contains('error')) {
-              errorEl.textContent = 'Bidang ini wajib diisi.';
-            }
+            if (errEl && errEl.classList.contains('error'))
+              errEl.textContent = 'Bidang ini wajib diisi.';
           } else {
             field.setAttribute('aria-invalid', 'false');
-            if (errorEl && errorEl.classList.contains('error')) {
-              errorEl.textContent = '';
-            }
+            if (errEl && errEl.classList.contains('error'))
+              errEl.textContent = '';
           }
         });
         if (!valid) e.preventDefault();
       });
-    }
+    });
   </script>
 
 </body>
