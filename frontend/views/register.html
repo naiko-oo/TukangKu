@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -9,6 +10,7 @@
   <script src="../assets/js/validation.js" defer></script>
   <script src="../assets/js/register.js" defer></script>
 </head>
+
 <body>
   <main class="auth-container">
     <h1>Daftar Akun</h1>
@@ -18,30 +20,44 @@
         <input type="text" id="name" name="name" required autocomplete="name" />
         <span class="error" aria-live="polite"></span>
       </div>
+
       <div class="form-group">
-        <label for="email">Email</label>
+        <label for="email">Surel</label>
         <input type="email" id="email" name="email" required autocomplete="email" />
         <span class="error" aria-live="polite"></span>
       </div>
+
       <div class="form-group">
         <label for="password">Kata Sandi</label>
-        <input type="password" id="password" name="password" required autocomplete="new-password" />
-        <button type="button" class="toggle-pass" aria-label="Tampilkan kata sandi">👁️</button>
+        <div class="input-wrapper">
+          <input type="password" id="password" name="password" required autocomplete="new-password" />
+          <button type="button" class="toggle-pass" data-target="password"
+            aria-label="Tampilkan kata sandi">👁️</button>
+        </div>
         <span class="error" aria-live="polite"></span>
       </div>
+
       <div class="form-group">
         <label for="confirm_password">Konfirmasi Kata Sandi</label>
-        <input type="password" id="confirm_password" name="confirm_password" required autocomplete="new-password" />
+        <div class="input-wrapper">
+          <input type="password" id="confirm_password" name="confirm_password" required autocomplete="new-password" />
+          <button type="button" class="toggle-pass" data-target="confirm_password"
+            aria-label="Tampilkan konfirmasi kata sandi">👁️</button>
+        </div>
         <span class="error" aria-live="polite"></span>
       </div>
-      <div class="form-group role-group">
-        <label class="role-label"><input type="radio" name="role" value="pelanggan" required /> Pelanggan</label>
-        <label class="role-label"><input type="radio" name="role" value="mitra" /> Mitra Tukang</label>
+
+      <fieldset class="form-group">
+        <legend>Pilih Peran</legend>
+        <label><input type="radio" name="role" value="pelanggan" required /> Pelanggan</label>
+        <label><input type="radio" name="role" value="mitra" /> Mitra Tukang</label>
         <span class="error" aria-live="polite"></span>
-      </div>
+      </fieldset>
+
       <button type="submit" class="btn-primary">Daftar</button>
     </form>
     <p>Sudah punya akun? <a href="login.html">Masuk di sini</a></p>
   </main>
 </body>
+
 </html>

@@ -1,39 +1,61 @@
 /* register.css – styling for the registration page */
 .auth-container {
-  max-width: 560px;
-  margin: 2rem auto;
-  padding: 1.5rem;
+  width: 90%;
+  /* Agar responsif di layar kecil */
+  max-width: 720px;
+  /* Diperbesar dari 560px */
+  margin: 3rem auto;
+  padding: 2.5rem 3rem;
+  /* Ruang dalam diperluas agar terlihat lebih lega */
   background: var(--color-surface, #fff);
   border-radius: var(--radius-lg, 8px);
-  box-shadow: var(--shadow-md, 0 2px 8px rgba(0,0,0,.1));
+  box-shadow: var(--shadow-md, 0 2px 8px rgba(0, 0, 0, .1));
   text-align: center;
 }
 
 .auth-container h1 {
-  margin-bottom: 1.5rem;
+  margin-bottom: 2rem;
+  font-size: 2rem;
+  /* Judul sedikit diperbesar menyesuaikan kotak */
   color: var(--color-primary, #2c3e50);
 }
 
 .form-group {
-  margin-bottom: 1rem;
+  margin-bottom: 1.25rem;
   text-align: left;
+  position: relative;
 }
 
 .form-group label {
   display: block;
-  margin-bottom: .3rem;
+  margin-bottom: .4rem;
   font-weight: 600;
 }
 
 .form-group input {
   width: 100%;
-  padding: .5rem .75rem;
+  box-sizing: border-box;
+  /* Mencegah input melebar keluar dari kotak */
+  padding: .75rem 1rem;
+  /* Input sedikit lebih tinggi dan nyaman diklik */
   border: 1px solid #ccc;
   border-radius: var(--radius-sm, 4px);
   font-size: 1rem;
 }
 
-.form-group .toggle-pass {
+/* Pembungkus khusus input password dan tombol mata */
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-wrapper input {
+  padding-right: 2.75rem;
+  /* Ruang di kanan agar teks panjang tidak menabrak ikon mata */
+}
+
+.input-wrapper .toggle-pass {
   position: absolute;
   right: .75rem;
   top: 50%;
@@ -41,21 +63,45 @@
   background: transparent;
   border: none;
   cursor: pointer;
+  font-size: 1.1rem;
+  padding: 0;
+  line-height: 1;
 }
 
+/* Pengaturan agar radio button bersebelahan */
 fieldset.form-group {
   border: none;
   padding: 0;
+  display: flex;
+  /* Mengaktifkan Flexbox */
+  align-items: center;
+  gap: 2rem;
+  /* Memberi jarak horizontal antar opsi */
+  margin-top: 1.5rem;
 }
 
 fieldset.form-group legend {
   font-weight: 600;
-  margin-bottom: .5rem;
+  margin-bottom: .75rem;
+  width: 100%;
+  /* Memastikan judul legend tetap berada di baris atas */
 }
 
 fieldset.form-group label {
-  display: block;
-  margin-bottom: .3rem;
+  display: inline-flex;
+  /* Menyejajarkan lingkaran radio dengan teksnya */
+  align-items: center;
+  gap: .5rem;
+  /* Jarak antara bulat radio dan tulisan */
+  margin-bottom: 0;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+/* Override aturan width: 100% dari .form-group input khusus untuk radio */
+fieldset.form-group input[type="radio"] {
+  width: auto;
+  margin: 0;
 }
 
 .error {
@@ -68,13 +114,15 @@ fieldset.form-group label {
 
 .btn-primary {
   width: 100%;
-  padding: .75rem;
+  padding: .85rem;
   background: var(--color-primary, #2c3e50);
   color: #fff;
   border: none;
   border-radius: var(--radius-sm, 4px);
-  font-size: 1rem;
+  font-size: 1.05rem;
+  font-weight: 600;
   cursor: pointer;
+  margin-top: .5rem;
 }
 
 .btn-primary:hover {
@@ -82,5 +130,5 @@ fieldset.form-group label {
 }
 
 p {
-  margin-top: 1rem;
+  margin-top: 1.25rem;
 }
