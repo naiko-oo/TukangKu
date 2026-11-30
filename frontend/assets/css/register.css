@@ -1,6 +1,6 @@
 /* register.css – styling for the registration page */
 .auth-container {
-  max-width: 420px;
+  max-width: 560px;
   margin: 2rem auto;
   padding: 1.5rem;
   background: var(--color-surface, #fff);

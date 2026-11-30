@@ -19,7 +19,7 @@
         <span class="error" aria-live="polite"></span>
       </div>
       <div class="form-group">
-        <label for="email">Surel</label>
+        <label for="email">Email</label>
         <input type="email" id="email" name="email" required autocomplete="email" />
         <span class="error" aria-live="polite"></span>
       </div>
@@ -34,12 +34,11 @@
         <input type="password" id="confirm_password" name="confirm_password" required autocomplete="new-password" />
         <span class="error" aria-live="polite"></span>
       </div>
-      <fieldset class="form-group">
-        <legend>Pilih Peran</legend>
-        <label><input type="radio" name="role" value="pelanggan" required /> Pelanggan</label>
-        <label><input type="radio" name="role" value="mitra" /> Mitra Tukang</label>
+      <div class="form-group role-group">
+        <label class="role-label"><input type="radio" name="role" value="pelanggan" required /> Pelanggan</label>
+        <label class="role-label"><input type="radio" name="role" value="mitra" /> Mitra Tukang</label>
         <span class="error" aria-live="polite"></span>
-      </fieldset>
+      </div>
       <button type="submit" class="btn-primary">Daftar</button>
     </form>
     <p>Sudah punya akun? <a href="login.html">Masuk di sini</a></p>
