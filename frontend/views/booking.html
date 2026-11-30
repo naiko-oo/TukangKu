@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Form Booking - TukangKu</title>
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <link rel="stylesheet" href="../assets/css/dashboard.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="navbar-brand">
+      <span class="brand-icon">🔧</span>
+      <span class="brand-name">TukangKu</span>
+    </div>
+    <nav class="navbar-menu">
+      <a href="dashboard.html">Beranda</a>
+      <a href="#">Cari Jasa</a>
+      <a href="#">Riwayat</a>
+      <a href="#">Profil</a>
+    </nav>
+    <a href="login.html" class="btn-logout">Logout</a>
+  </header>
+
+  <main class="main-content booking-page">
+
+    <!-- Tombol kembali -->
+    <a href="dashboard.html" class="btn-back">&lt; Kembali ke Kategori</a>
+
+    <div class="booking-layout">
+
+      <!-- INFO LAYANAN -->
+      <div class="layanan-info card">
+        <div class="layanan-img" aria-label="Gambar layanan">
+          <div class="img-placeholder" aria-hidden="true">🖼️</div>
+        </div>
+        <div class="layanan-detail">
+          <h2 id="layanan-nama">Servis AC Cuci &amp; Perbaikan</h2>
+          <p><strong>Kategori:</strong> <span id="layanan-kategori">Elektronik</span></p>
+          <p><strong>Mitra:</strong> <span id="layanan-mitra">Budi Teknik</span></p>
+          <p><strong>Harga:</strong> <span id="layanan-harga">Rp 75.000</span></p>
+          <p class="layanan-deskripsi" id="layanan-deskripsi">
+            Layanan cuci AC, isi freon, dan perbaikan modul untuk segala merk AC rumahan.
+          </p>
+        </div>
+      </div>
+
+      <!-- FORM PEMESANAN -->
+      <div class="form-booking card">
+        <h2>Form Pemesanan Jasa</h2>
+        <form id="booking-form" action="booking_process.php" method="POST" novalidate>
+
+          <div class="form-group">
+            <label for="layanan-terpilih">Layanan Terpilih:</label>
+            <select id="layanan-terpilih" name="layanan" required>
+              <option value="servis-ac-cuci">Servis AC Cuci &amp; Perbaikan (Tukang: Budi)</option>
+              <option value="servis-ac-freon">Isi Freon AC (Tukang: Budi)</option>
+              <option value="servis-ac-modul">Perbaikan Modul AC (Tukang: Budi)</option>
+            </select>
+            <span class="error" aria-live="polite"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="tanggal">Pilih Tanggal:</label>
+            <input
+              type="date"
+              id="tanggal"
+              name="tanggal"
+              required
+              min=""
+              placeholder="DD / MM / YYYY"
+            />
+            <span class="error" aria-live="polite"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="alamat">Alamat Lengkap:</label>
+            <textarea
+              id="alamat"
+              name="alamat"
+              rows="3"
+              required
+              placeholder="Masukkan alamat rumah secara detail..."
+            ></textarea>
+            <span class="error" aria-live="polite"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="deskripsi">Deskripsi Masalah / Catatan:</label>
+            <textarea
+              id="deskripsi"
+              name="deskripsi"
+              rows="4"
+              placeholder="Contoh: AC meneteskan air di bagian dalam ruangan dan kurang dingin."
+            ></textarea>
+          </div>
+
+          <button type="submit" class="btn-primary btn-konfirmasi">
+            Konfirmasi Pesanan Sekarang
+          </button>
+        </form>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>&copy; 2026 TukangKu. Semua hak dilindungi.</p>
+  </footer>
+
+  <script>
+    // Set minimal tanggal adalah hari ini
+    const tanggalInput = document.getElementById('tanggal');
+    if (tanggalInput) {
+      const today = new Date().toISOString().split('T')[0];
+      tanggalInput.min = today;
+    }
+
+    // Validasi form booking sederhana
+    const bookingForm = document.getElementById('booking-form');
+    if (bookingForm) {
+      bookingForm.addEventListener('submit', function (e) {
+        let valid = true;
+        const fields = bookingForm.querySelectorAll('[required]');
+        fields.forEach(field => {
+          const errorEl = field.nextElementSibling;
+          if (!field.value.trim()) {
+            valid = false;
+            field.setAttribute('aria-invalid', 'true');
+            if (errorEl && errorEl.classList.contains('error')) {
+              errorEl.textContent = 'Bidang ini wajib diisi.';
+            }
+          } else {
+            field.setAttribute('aria-invalid', 'false');
+            if (errorEl && errorEl.classList.contains('error')) {
+              errorEl.textContent = '';
+            }
+          }
+        });
+        if (!valid) e.preventDefault();
+      });
+    }
+  </script>
+
+</body>
+</html>

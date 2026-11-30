@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Pelanggan - TukangKu</title>
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <link rel="stylesheet" href="../assets/css/dashboard.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="navbar-brand">
+      <span class="brand-icon">🔧</span>
+      <span class="brand-name">TukangKu</span>
+    </div>
+    <nav class="navbar-menu">
+      <a href="dashboard.html" class="active">Beranda</a>
+      <a href="#">Cari Jasa</a>
+      <a href="#">Riwayat</a>
+      <a href="#">Profil</a>
+    </nav>
+    <a href="login.html" class="btn-logout">Logout</a>
+  </header>
+
+  <main class="main-content">
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <h1>Temukan Teknisi &amp; Tukang Terbaik<br>untuk Rumah Anda</h1>
+      <form class="search-bar" action="#" method="GET" role="search">
+        <input
+          type="search"
+          name="q"
+          placeholder="Cari Jasa (AC, Pipa, Kelistrikan, dll...)"
+          aria-label="Cari jasa"
+        />
+        <button type="submit" aria-label="Cari">🔍</button>
+      </form>
+    </section>
+
+    <!-- KATEGORI JASA -->
+    <section class="section-kategori">
+      <h2>Pilih Kategori Jasa</h2>
+      <div class="kategori-grid">
+        <a href="booking.html?kategori=servis-ac" class="kategori-card">
+          <div class="kategori-img" aria-hidden="true">❄️</div>
+          <span>Servis AC</span>
+        </a>
+        <a href="booking.html?kategori=servis-pipa" class="kategori-card">
+          <div class="kategori-img" aria-hidden="true">🔩</div>
+          <span>Servis Pipa</span>
+        </a>
+        <a href="booking.html?kategori=kelistrikan" class="kategori-card">
+          <div class="kategori-img" aria-hidden="true">⚡</div>
+          <span>Kelistrikan</span>
+        </a>
+        <a href="booking.html?kategori=pertukangan" class="kategori-card">
+          <div class="kategori-img" aria-hidden="true">🔨</div>
+          <span>Pertukangan</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- RIWAYAT PESANAN AKTIF -->
+    <section class="section-riwayat">
+      <h2>Riwayat Pesanan Aktif</h2>
+      <div class="table-wrapper">
+        <table class="tabel-riwayat">
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Jenis Jasa</th>
+              <th>Tanggal</th>
+              <th>Status</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>Servis AC</td>
+              <td>15/10/2026</td>
+              <td><span class="badge badge-pending">Pending</span></td>
+              <td>
+                <button class="btn-batal" onclick="batalPesanan(1)">Batalkan</button>
+              </td>
+            </tr>
+            <!-- Baris kosong saat tidak ada pesanan -->
+          </tbody>
+        </table>
+        <p class="empty-state" id="empty-riwayat" hidden>Belum ada pesanan aktif.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>&copy; 2026 TukangKu. Semua hak dilindungi.</p>
+  </footer>
+
+  <script>
+    function batalPesanan(id) {
+      if (confirm('Yakin ingin membatalkan pesanan ini?')) {
+        alert('Pesanan #' + id + ' telah dibatalkan.');
+        // TODO: kirim request ke backend
+      }
+    }
+  </script>
+</body>
+</html>
