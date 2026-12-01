@@ -7,6 +7,12 @@ require_method('GET');
 
 $search = input_string($_GET, 'q');
 $category = input_string($_GET, 'kategori');
+$categoryAliases = [
+    'servis-ac' => ['ac', 'servis ac', 'elektronik / ac'],
+    'servis-pipa' => ['pipa', 'servis pipa', 'plumbing / perpipaan'],
+    'kelistrikan' => ['listrik', 'kelistrikan', 'instalasi listrik'],
+    'pertukangan' => ['pertukangan', 'pertukangan / bangunan', 'bangunan'],
+];
 $sql = 'SELECT s.id_service, s.id_mitra, s.nama_layanan, s.kategori, s.harga, s.deskripsi, u.nama AS nama_mitra
         FROM services s INNER JOIN users u ON u.id_user = s.id_mitra AND u.role = \'mitra\'';
 $conditions = [];
@@ -19,8 +25,14 @@ if ($search !== '') {
     $parameters['search_provider'] = $term;
 }
 if ($category !== '') {
-    $conditions[] = 's.kategori = :category';
-    $parameters['category'] = $category;
+    $categoryValues = $categoryAliases[strtolower($category)] ?? [$category];
+    $categoryPlaceholders = [];
+    foreach ($categoryValues as $index => $categoryValue) {
+        $parameter = 'category_' . $index;
+        $categoryPlaceholders[] = ':' . $parameter;
+        $parameters[$parameter] = strtolower($categoryValue);
+    }
+    $conditions[] = 'LOWER(s.kategori) IN (' . implode(', ', $categoryPlaceholders) . ')';
 }
 if ($conditions !== []) {
     $sql .= ' WHERE ' . implode(' AND ', $conditions);

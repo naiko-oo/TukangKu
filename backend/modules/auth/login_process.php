@@ -64,4 +64,8 @@ if (wants_json()) {
     ]);
 }
 
-redirect_to('/frontend/views/dashboard.html');
+redirect_to(
+    $user['role'] === 'mitra'
+        ? '/frontend/views/partner-dashboard.html'
+        : '/frontend/views/dashboard.html'
+);

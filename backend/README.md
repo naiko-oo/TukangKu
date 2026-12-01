@@ -1,7 +1,7 @@
 # Backend TukangKu
 
 Backend native PHP 8+ memakai PDO dan skema MySQL dari `database/database.sql`.
-Semua endpoint menerima session login yang sama dengan form login di root `login.php`.
+Endpoint yang memerlukan autentikasi memakai session yang sama dengan form login di root `login.php`.
 
 ## Menjalankan
 
@@ -19,6 +19,7 @@ Semua endpoint data berbentuk JSON (`{ "data": [...] }`, `{ "message": "..." }`,
 | `backend/modules/auth/register_process.php` | Publik | POST | Daftar dengan `name`, `email`, `password`, `confirm_password`, `role` (`pelanggan`/`mitra`) |
 | `backend/modules/auth/login_process.php` | Publik | POST | Masuk dengan `email` dan `password` |
 | `backend/modules/auth/logout.php` | Login | POST | Hapus session |
+| `backend/modules/auth/current_user.php` | Login | GET | Baca identitas dan role dari session |
 | `backend/modules/services/list.php?q=&kategori=` | Publik | GET | Cari/filter katalog layanan |
 | `backend/modules/customer/create_order.php` | Pelanggan | POST | Buat booking: `layanan` (ID layanan), `tanggal`, `alamat`, `deskripsi` |
 | `backend/modules/customer/order_history.php` | Pelanggan | GET | Riwayat booking milik pelanggan |
@@ -32,13 +33,12 @@ Untuk endpoint layanan mitra, data layanan menggunakan `nama_layanan`, `kategori
 
 ## Integrasi dengan view saat ini
 
-- Form login di `login.php` dan `frontend/views/login.html` sudah mengarah ke endpoint login.
-- Form registrasi di `frontend/views/register.html` perlu mengarahkan `action` ke
-  `../../backend/modules/auth/register_process.php`.
-- Form booking di `frontend/views/booking.html` perlu mengarahkan `action` ke
-  `../../backend/modules/customer/create_order.php`; nilai `layanan` harus berupa
-  `id_service` numerik yang didapat dari endpoint katalog, bukan ID contoh seperti `ac-cuci`.
-- Katalog dapat dibaca dari `backend/modules/services/list.php`; riwayat/pembatalan
-  dari endpoint customer; pengelolaan mitra dari endpoint mitra di atas.
-- Dashboard mitra interaktif belum tersedia di frontend. Semua endpoint membatasi
-  data berdasarkan role dan kepemilikan meskipun dipanggil langsung.
+- Form login, registrasi, dan booking sudah mengarah ke endpoint yang sesuai.
+- `frontend/assets/js/dashboard.js` menghubungkan pencarian katalog, riwayat booking,
+  pembatalan, pengecekan session, dan logout.
+- `frontend/assets/js/booking.js` memuat layanan database dan mengirim booking dengan
+  ID layanan numerik.
+- Dashboard mitra menggunakan stylesheet dashboard yang sama dan menghubungkan CRUD
+  layanan serta perubahan status pesanan.
+- Halaman view perlu dibuka melalui web server PHP (bukan `file://`). Semua endpoint
+  membatasi akses berdasarkan role dan kepemilikan.

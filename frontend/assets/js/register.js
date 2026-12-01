@@ -2,6 +2,37 @@
 
 // Toggle password visibility for password and confirm fields
 document.addEventListener('DOMContentLoaded', () => {
+  const form = document.getElementById('register-form');
+  const passwordInput = document.getElementById('password');
+  const confirmationInput = document.getElementById('confirm_password');
+
+  if (form && typeof FormValidator !== 'undefined') {
+    FormValidator.init(form);
+  }
+
+  const validateConfirmation = () => {
+    if (!passwordInput || !confirmationInput) return;
+    confirmationInput.setCustomValidity(
+      confirmationInput.value && confirmationInput.value !== passwordInput.value
+        ? 'Konfirmasi kata sandi tidak cocok.'
+        : ''
+    );
+  };
+
+  passwordInput?.addEventListener('input', validateConfirmation);
+  confirmationInput?.addEventListener('input', validateConfirmation);
+
+  if (form) {
+    form.addEventListener('submit', event => {
+      validateConfirmation();
+      form.classList.add('was-validated');
+      if (!form.checkValidity()) {
+        event.preventDefault();
+        form.querySelector(':invalid')?.focus();
+      }
+    });
+  }
+
   const toggleButtons = document.querySelectorAll('.toggle-pass');
 
   toggleButtons.forEach(btn => {

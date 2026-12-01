@@ -22,4 +22,8 @@ if (ini_get('session.use_cookies')) {
 }
 session_destroy();
 
+if (wants_json()) {
+    json_response(['message' => 'Logout berhasil.']);
+}
+
 redirect_to('/login.php');

@@ -17,8 +17,8 @@
     </div>
     <nav class="navbar-menu">
       <a href="dashboard.html" class="active">Beranda</a>
-      <a href="#">Cari Jasa</a>
-      <a href="#">Riwayat</a>
+      <a href="#kategori-jasa">Cari Jasa</a>
+      <a href="#riwayat-pesanan">Riwayat</a>
       <a href="#">Profil</a>
     </nav>
     <a href="login.html" class="btn-logout">Logout</a>
@@ -29,7 +29,7 @@
     <!-- HERO SECTION -->
     <section class="hero">
       <h1>Temukan Teknisi &amp; Tukang Terbaik<br>untuk Rumah Anda</h1>
-      <form class="search-bar" action="#" method="GET" role="search">
+      <form id="service-search-form" class="search-bar" action="#" method="GET" role="search">
         <input
           type="search"
           name="q"
@@ -40,8 +40,13 @@
       </form>
     </section>
 
+    <section class="section-kategori" id="search-results-section" hidden>
+      <h2>Hasil Pencarian</h2>
+      <div id="search-results" class="kategori-grid" aria-live="polite"></div>
+    </section>
+
     <!-- KATEGORI JASA -->
-    <section class="section-kategori">
+    <section class="section-kategori" id="kategori-jasa">
       <h2>Pilih Kategori Jasa</h2>
       <div class="kategori-grid">
         <a href="booking.html?kategori=servis-ac" class="kategori-card">
@@ -64,7 +69,7 @@
     </section>
 
     <!-- RIWAYAT PESANAN AKTIF -->
-    <section class="section-riwayat">
+    <section class="section-riwayat" id="riwayat-pesanan">
       <h2>Riwayat Pesanan Aktif</h2>
       <div class="table-wrapper">
         <table class="tabel-riwayat">
@@ -77,18 +82,7 @@
               <th>Aksi</th>
             </tr>
           </thead>
-          <tbody>
-            <tr>
-              <td>1</td>
-              <td>Servis AC</td>
-              <td>15/10/2026</td>
-              <td><span class="badge badge-pending">Pending</span></td>
-              <td>
-                <button class="btn-batal" onclick="batalPesanan(1)">Batalkan</button>
-              </td>
-            </tr>
-            <!-- Baris kosong saat tidak ada pesanan -->
-          </tbody>
+          <tbody id="order-history"></tbody>
         </table>
         <p class="empty-state" id="empty-riwayat" hidden>Belum ada pesanan aktif.</p>
       </div>
@@ -101,13 +95,6 @@
     <p>&copy; 2026 TukangKu. Semua hak dilindungi.</p>
   </footer>
 
-  <script>
-    function batalPesanan(id) {
-      if (confirm('Yakin ingin membatalkan pesanan ini?')) {
-        alert('Pesanan #' + id + ' telah dibatalkan.');
-        // TODO: kirim request ke backend
-      }
-    }
-  </script>
+  <script src="../assets/js/dashboard.js" defer></script>
 </body>
 </html>

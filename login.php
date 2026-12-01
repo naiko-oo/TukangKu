@@ -1,14 +1,14 @@
 <?php
 // login.php - Entry point halaman login untuk server PHP
-session_start();
+require_once __DIR__ . '/backend/helpers/bootstrap.php';
 
 // Jika pengguna sudah login, arahkan langsung ke dashboard sesuai role
 if (isset($_SESSION['user_id'])) {
     $role = $_SESSION['user_role'] ?? 'pelanggan';
     if ($role === 'mitra') {
-        header('Location: modules/mitra/dashboard.php');
+        header('Location: frontend/views/partner-dashboard.html');
     } else {
-        header('Location: modules/customer/dashboard.php');
+        header('Location: frontend/views/dashboard.html');
     }
     exit;
 }
@@ -49,7 +49,7 @@ unset($_SESSION['auth_error'], $_SESSION['auth_success']);
       <nav aria-label="Navigasi Header">
         <ul class="nav-links">
           <li><a href="#" class="nav-link">Bantuan</a></li>
-          <li><a href="register.php" class="nav-btn">Daftar</a></li>
+          <li><a href="frontend/views/register.html" class="nav-btn">Daftar</a></li>
         </ul>
       </nav>
     </div>
@@ -162,7 +162,7 @@ unset($_SESSION['auth_error'], $_SESSION['auth_success']);
 
       <!-- Prompt Pendaftaran Akun Baru -->
       <footer class="auth-footer-prompt">
-        <p>Belum punya akun? <a href="register.php">Daftar</a></p>
+        <p>Belum punya akun? <a href="frontend/views/register.html">Daftar</a></p>
       </footer>
     </section>
   </main>
