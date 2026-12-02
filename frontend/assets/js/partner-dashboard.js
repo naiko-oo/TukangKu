@@ -48,7 +48,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     badge.className = 'badge';
     const labels = {
       pending: 'Menunggu',
-      diterima: 'Diterima',
+      diterima: 'Dalam pengerjaan',
       selesai: 'Selesai',
       dibatalkan: 'Dibatalkan'
     };
@@ -57,6 +57,36 @@ document.addEventListener('DOMContentLoaded', async () => {
     else badge.classList.add('badge-batal');
     badge.textContent = labels[status] || status;
     return badge;
+  }
+
+  function escapeHtml(value) {
+    return String(value ?? '-').replace(/[&<>\"']/g, character => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;'
+    }[character]));
+  }
+
+  function addOrderDetails(row, order, columnCount) {
+    const detailRow = document.createElement('tr');
+    detailRow.className = 'order-detail-row';
+    detailRow.hidden = true;
+    const detailCell = document.createElement('td');
+    detailCell.colSpan = columnCount;
+    detailCell.innerHTML = `
+      <div class="order-detail">
+        <strong>Detail Pesanan</strong>
+        <dl>
+          <dt>Pelanggan</dt><dd>${escapeHtml(order.nama_pelanggan)}</dd>
+          <dt>Layanan</dt><dd>${escapeHtml(order.nama_layanan)}</dd>
+          <dt>Kategori</dt><dd>${escapeHtml(order.kategori)}</dd>
+          <dt>Harga</dt><dd>${formatPrice(order.harga)}</dd>
+          <dt>Status</dt><dd>${escapeHtml(order.status)}</dd>
+          <dt>Alamat</dt><dd>${escapeHtml(order.alamat_lokasi)}</dd>
+          <dt>Catatan</dt><dd>${escapeHtml(order.catatan)}</dd>
+        </dl>
+      </div>`;
+    detailRow.append(detailCell);
+    row.after(detailRow);
+    return detailRow;
   }
 
   function serviceCard(service) {
@@ -115,19 +145,31 @@ document.addEventListener('DOMContentLoaded', async () => {
       status.append(statusBadge(order.status));
       const actions = document.createElement('td');
 
+      const detailButton = document.createElement('button');
+      detailButton.type = 'button';
+      detailButton.className = 'btn-detail';
+      detailButton.textContent = 'Detail';
+      actions.append(detailButton);
+
       if (order.status === 'pending') {
         actions.append(
           orderAction(order.id_order, 'terima', 'Terima', 'btn-primary'),
           orderAction(order.id_order, 'tolak', 'Tolak', 'btn-batal')
         );
       } else if (order.status === 'diterima') {
-        actions.append(orderAction(order.id_order, 'selesai', 'Selesaikan', 'btn-primary'));
+        actions.append(orderAction(order.id_order, 'selesai', 'Selesaikan pekerjaan', 'btn-primary'));
       } else {
         actions.textContent = '-';
       }
 
       row.append(number, service, date, address, status, actions);
       ordersBody.append(row);
+
+      const detailRow = addOrderDetails(row, order, 6);
+      detailButton.addEventListener('click', () => {
+        detailRow.hidden = !detailRow.hidden;
+        detailButton.textContent = detailRow.hidden ? 'Detail' : 'Tutup';
+      });
     });
   }
 
@@ -215,6 +257,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   ordersBody.addEventListener('click', async event => {
     const button = event.target.closest('[data-order-action]');
     if (!button) return;
+    if (button.dataset.orderAction === 'selesai' && !window.confirm('Konfirmasi pekerjaan ini sudah selesai ditangani?')) return;
     button.disabled = true;
     try {
       await requestJson('mitra/orders.php', {
@@ -249,6 +292,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       window.location.replace('dashboard.html');
       return;
     }
+    document.getElementById('partner-account-name').textContent = result.user.nama;
     await refreshData();
   } catch (error) {
     if (error.message !== 'Silakan masuk terlebih dahulu.') {

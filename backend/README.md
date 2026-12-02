@@ -23,6 +23,8 @@ Semua endpoint data berbentuk JSON (`{ "data": [...] }`, `{ "message": "..." }`,
 | `backend/modules/services/list.php?q=&kategori=` | Publik | GET | Cari/filter katalog layanan |
 | `backend/modules/customer/create_order.php` | Pelanggan | POST | Buat booking: `layanan` (ID layanan), `tanggal`, `alamat`, `deskripsi` |
 | `backend/modules/customer/order_history.php` | Pelanggan | GET | Riwayat booking milik pelanggan |
+| `backend/modules/customer/rate_order.php` | Pelanggan | POST | Memberi rating 1–5 dan komentar untuk pesanan selesai |
+| `backend/modules/profile.php` | Pelanggan/Mitra | GET/PUT | Melihat dan memperbarui profil; mitra juga mengatur jam kerja dan melihat rating |
 | `backend/modules/customer/cancel_order.php` | Pelanggan | POST | Batalkan booking pending dengan `id_order` |
 | `backend/modules/mitra/services.php` | Mitra | GET/POST/PUT/DELETE | Lihat/tambah/edit/hapus layanan milik mitra |
 | `backend/modules/mitra/orders.php` | Mitra | GET/POST | Lihat pesanan masuk; POST `id_order` dan `aksi` (`terima`, `tolak`, `selesai`) |

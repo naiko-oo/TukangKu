@@ -7,6 +7,13 @@ document.addEventListener('DOMContentLoaded', async () => {
   const searchResults = document.getElementById('search-results');
   const historyBody = document.getElementById('order-history');
   const emptyHistory = document.getElementById('empty-riwayat');
+  const ratingModal = document.getElementById('rating-modal');
+  const ratingForm = document.getElementById('rating-form');
+  const ratingFeedback = document.getElementById('rating-feedback');
+  const ratingServiceName = document.getElementById('rating-service-name');
+  let pendingRating = null;
+  const knownOrderStatuses = new Map();
+  const promptedRatingOrderIds = new Set();
 
   async function requestJson(path, options = {}) {
     const response = await fetch(`${apiRoot}/${path}`, {
@@ -111,7 +118,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     badge.className = 'badge';
     const labels = {
       pending: 'Menunggu',
-      diterima: 'Diterima',
+      diterima: 'Dalam pengerjaan',
       selesai: 'Selesai',
       dibatalkan: 'Dibatalkan'
     };
@@ -122,11 +129,69 @@ document.addEventListener('DOMContentLoaded', async () => {
     return badge;
   }
 
-  async function loadHistory() {
+  function escapeHtml(value) {
+    return String(value ?? '-').replace(/[&<>\"']/g, character => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;'
+    }[character]));
+  }
+
+  function addOrderDetails(row, order, columnCount) {
+    const detailRow = document.createElement('tr');
+    detailRow.className = 'order-detail-row';
+    detailRow.hidden = true;
+    const detailCell = document.createElement('td');
+    detailCell.colSpan = columnCount;
+    detailCell.innerHTML = `
+      <div class="order-detail">
+        <strong>Detail Pesanan</strong>
+        <dl>
+          <dt>Mitra</dt><dd>${escapeHtml(order.nama_mitra)}</dd>
+          <dt>Kategori</dt><dd>${escapeHtml(order.kategori)}</dd>
+          <dt>Harga</dt><dd>${formatPrice(order.harga)}</dd>
+          <dt>Status</dt><dd>${escapeHtml(order.status)}</dd>
+          <dt>Alamat</dt><dd>${escapeHtml(order.alamat_lokasi)}</dd>
+          <dt>Catatan</dt><dd>${escapeHtml(order.catatan)}</dd>
+        </dl>
+        <section class="mitra-profile-preview" data-mitra-profile>
+          <h3>Profil Tukang</h3>
+          <p class="empty-state">Memuat profil tukang...</p>
+        </section>
+      </div>`;
+    detailRow.append(detailCell);
+    row.after(detailRow);
+    return detailRow;
+  }
+
+  async function loadMitraProfile(detailRow, mitraId) {
+    const container = detailRow.querySelector('[data-mitra-profile]');
+    if (!container || !mitraId) return;
+    try {
+      const result = await requestJson(`mitra/profile.php?id_mitra=${encodeURIComponent(mitraId)}`);
+      const reviews = result.reviews || [];
+      const reviewMarkup = reviews.length
+        ? reviews.map(review => `<article class="mitra-review"><strong>${escapeHtml(review.nama_pelanggan)}</strong><span class="review-stars">${'★'.repeat(Number(review.nilai))}</span><small>${escapeHtml(review.nama_layanan)}</small><p>${escapeHtml(review.komentar || 'Pelanggan tidak menambahkan komentar.')}</p></article>`).join('')
+        : '<p class="empty-state">Belum ada komentar pelanggan.</p>';
+      container.innerHTML = `<div class="mitra-profile-heading"><div><h3>Profil Tukang</h3><strong>${escapeHtml(result.mitra.nama)}</strong><p>${escapeHtml(result.profile.hari_kerja)} · ${escapeHtml(result.profile.jam_mulai)} - ${escapeHtml(result.profile.jam_selesai)}</p><a href="profile.html?id_mitra=${encodeURIComponent(mitraId)}">Lihat profil lengkap</a></div><div class="mitra-rating"><strong>${Number(result.rating.rata_rata).toLocaleString('id-ID', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}</strong><span>★</span><small>${result.rating.jumlah} rating</small></div></div><div class="mitra-reviews"><h4>Komentar pelanggan</h4>${reviewMarkup}</div>`;
+    } catch (error) {
+      container.innerHTML = `<p class="error">${escapeHtml(error.message)}</p>`;
+    }
+  }
+
+  async function loadHistory({ detectNewCompletions = false } = {}) {
     try {
       const result = await requestJson('customer/order_history.php');
       historyBody.replaceChildren();
       emptyHistory.hidden = result.data.length !== 0;
+      // Jika rating sudah tersimpan (misalnya dikirim dari tab lain), tutup
+      // popup yang masih terbuka dan jangan tampilkan lagi untuk pesanan itu.
+      if (pendingRating) {
+        const updatedPendingOrder = result.data.find(order => String(order.id_order) === String(pendingRating.id_order));
+        if (updatedPendingOrder && updatedPendingOrder.rating !== null) {
+          promptedRatingOrderIds.add(String(updatedPendingOrder.id_order));
+          closeRatingModal();
+        }
+      }
+      let newlyCompletedOrder = null;
 
       result.data.forEach((order, index) => {
         const row = document.createElement('tr');
@@ -140,6 +205,12 @@ document.addEventListener('DOMContentLoaded', async () => {
         status.append(statusBadge(order.status));
         const action = document.createElement('td');
 
+        const detailButton = document.createElement('button');
+        detailButton.type = 'button';
+        detailButton.className = 'btn-detail';
+        detailButton.textContent = 'Detail';
+        action.append(detailButton);
+
         if (order.status === 'pending') {
           const cancelButton = document.createElement('button');
           cancelButton.type = 'button';
@@ -147,19 +218,107 @@ document.addEventListener('DOMContentLoaded', async () => {
           cancelButton.dataset.cancelOrder = String(order.id_order);
           cancelButton.textContent = 'Batalkan';
           action.append(cancelButton);
+        } else if (order.status === 'selesai' && order.rating === null) {
+          const ratingButton = document.createElement('button');
+          ratingButton.type = 'button';
+          ratingButton.className = 'btn-primary btn-rate-order';
+          ratingButton.textContent = 'Beri rating';
+          ratingButton.addEventListener('click', () => openRatingModal(order));
+          action.append(ratingButton);
         } else {
           action.textContent = '-';
         }
 
         row.append(number, service, date, status, action);
         historyBody.append(row);
+
+        const detailRow = addOrderDetails(row, order, 5);
+        detailButton.addEventListener('click', () => {
+          detailRow.hidden = !detailRow.hidden;
+          detailButton.textContent = detailRow.hidden ? 'Detail' : 'Tutup';
+          if (!detailRow.hidden && !detailRow.dataset.profileLoaded) {
+            detailRow.dataset.profileLoaded = 'true';
+            loadMitraProfile(detailRow, order.id_mitra);
+          }
+        });
+
+        const previousStatus = knownOrderStatuses.get(String(order.id_order));
+        const isUnratedCompletedOrder = order.status === 'selesai'
+          && order.rating === null
+          && !promptedRatingOrderIds.has(String(order.id_order));
+        const isNewCompletion = detectNewCompletions
+          && previousStatus
+          && previousStatus !== 'selesai';
+        if (isUnratedCompletedOrder && (!detectNewCompletions || isNewCompletion) && newlyCompletedOrder === null) {
+          newlyCompletedOrder = order;
+        }
+        knownOrderStatuses.set(String(order.id_order), order.status);
       });
+      if (newlyCompletedOrder) {
+        promptedRatingOrderIds.add(String(newlyCompletedOrder.id_order));
+        pendingRating = newlyCompletedOrder;
+        openRatingModal(newlyCompletedOrder);
+      }
     } catch (error) {
       emptyHistory.hidden = false;
       emptyHistory.textContent = error.message;
       emptyHistory.setAttribute('role', 'alert');
     }
   }
+
+  function openRatingModal(order) {
+    if (order.rating !== null) return;
+    ratingForm.reset();
+    ratingForm.elements.id_order.value = order.id_order;
+    ratingServiceName.textContent = order.nama_layanan;
+    ratingFeedback.textContent = '';
+    ratingModal.hidden = false;
+  }
+
+  function closeRatingModal() {
+    ratingModal.hidden = true;
+    pendingRating = null;
+    const submitButton = ratingForm.querySelector('button[type="submit"]');
+    submitButton.disabled = false;
+  }
+
+  document.getElementById('rating-close').addEventListener('click', closeRatingModal);
+  ratingModal.addEventListener('click', event => {
+    if (event.target === ratingModal) closeRatingModal();
+  });
+
+  ratingForm.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (!ratingForm.reportValidity()) return;
+    const submitButton = ratingForm.querySelector('button[type="submit"]');
+    submitButton.disabled = true;
+    ratingFeedback.textContent = '';
+    try {
+      await requestJson('customer/rate_order.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          id_order: ratingForm.elements.id_order.value,
+          nilai: ratingForm.elements.nilai.value,
+          komentar: ratingForm.elements.komentar.value.trim()
+        })
+      });
+      promptedRatingOrderIds.add(String(ratingForm.elements.id_order.value));
+      closeRatingModal();
+      await loadHistory();
+    } catch (error) {
+      ratingFeedback.textContent = error.message;
+      submitButton.disabled = false;
+    }
+  });
+
+  ratingForm.querySelector('.rating-stars').addEventListener('change', event => {
+    if (!event.target.matches('input[name="nilai"]')) return;
+    const selected = Number(event.target.value);
+    ratingForm.querySelectorAll('.rating-stars label').forEach((label, index) => {
+      label.classList.toggle('is-selected', index < selected);
+    });
+  });
 
   searchForm.addEventListener('submit', event => {
     event.preventDefault();
@@ -206,6 +365,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       return;
     }
     await loadHistory();
+    window.setInterval(() => loadHistory({ detectNewCompletions: true }), 10000);
   } catch (error) {
     if (error.message !== 'Silakan masuk terlebih dahulu.') {
       emptyHistory.hidden = false;

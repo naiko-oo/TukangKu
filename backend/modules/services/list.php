@@ -8,10 +8,10 @@ require_method('GET');
 $search = input_string($_GET, 'q');
 $category = input_string($_GET, 'kategori');
 $categoryAliases = [
-    'servis-ac' => ['ac', 'servis ac', 'elektronik / ac'],
-    'servis-pipa' => ['pipa', 'servis pipa', 'plumbing / perpipaan'],
-    'kelistrikan' => ['listrik', 'kelistrikan', 'instalasi listrik'],
-    'pertukangan' => ['pertukangan', 'pertukangan / bangunan', 'bangunan'],
+    'servis-ac' => ['servis ac'],
+    'servis-pipa' => ['servis pipa'],
+    'kelistrikan' => ['kelistrikan'],
+    'pertukangan' => ['pertukangan'],
 ];
 $sql = 'SELECT s.id_service, s.id_mitra, s.nama_layanan, s.kategori, s.harga, s.deskripsi, u.nama AS nama_mitra
         FROM services s INNER JOIN users u ON u.id_user = s.id_mitra AND u.role = \'mitra\'';

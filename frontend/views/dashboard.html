@@ -19,7 +19,7 @@
       <a href="dashboard.html" class="active">Beranda</a>
       <a href="#kategori-jasa">Cari Jasa</a>
       <a href="#riwayat-pesanan">Riwayat</a>
-      <a href="#">Profil</a>
+      <a href="profile.html">Profil</a>
     </nav>
     <a href="login.html" class="btn-logout">Logout</a>
   </header>
@@ -110,6 +110,30 @@
     </section>
 
   </main>
+
+  <div id="rating-modal" class="modal-backdrop" hidden>
+    <section class="rating-modal" role="dialog" aria-modal="true" aria-labelledby="rating-title">
+      <button type="button" class="modal-close" id="rating-close" aria-label="Tutup">&times;</button>
+      <p class="partner-eyebrow">Pekerjaan selesai</p>
+      <h2 id="rating-title">Bagaimana kepuasan Anda?</h2>
+      <p><strong id="rating-service-name"></strong> sudah ditangani oleh mitra. Beri rating untuk membantu kami meningkatkan layanan.</p>
+      <form id="rating-form">
+        <input type="hidden" name="id_order" />
+        <fieldset class="rating-stars">
+          <legend class="visually-hidden">Pilih rating 1 sampai 5 bintang</legend>
+          <label><input type="radio" name="nilai" value="1" required /><span>★</span></label>
+          <label><input type="radio" name="nilai" value="2" /><span>★</span></label>
+          <label><input type="radio" name="nilai" value="3" /><span>★</span></label>
+          <label><input type="radio" name="nilai" value="4" /><span>★</span></label>
+          <label><input type="radio" name="nilai" value="5" /><span>★</span></label>
+        </fieldset>
+        <label class="rating-comment" for="rating-comment">Komentar (opsional)</label>
+        <textarea id="rating-comment" name="komentar" maxlength="500" rows="3" placeholder="Ceritakan pengalaman Anda"></textarea>
+        <p id="rating-feedback" class="error" role="alert"></p>
+        <button type="submit" class="btn-primary btn-konfirmasi">Kirim rating</button>
+      </form>
+    </section>
+  </div>
 
   <!-- FOOTER -->
   <footer class="footer">

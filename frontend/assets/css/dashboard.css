@@ -197,6 +197,69 @@ body {
   border-color: var(--color-accent);
 }
 
+.btn-detail {
+  border: 1px solid #1d4968;
+  border-radius: 6px;
+  background: #fff;
+  color: #1d4968;
+  cursor: pointer;
+  padding: 8px 12px;
+  margin-right: 8px;
+}
+
+.order-detail-row td {
+  background: #f8fafb;
+  padding: 16px 20px;
+}
+
+.order-detail {
+  border-left: 3px solid #5b9ccc;
+  padding-left: 14px;
+}
+
+.order-detail dl {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 6px 14px;
+  margin: 10px 0 0;
+}
+
+.order-detail dt {
+  font-weight: 700;
+}
+
+.order-detail dd {
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.mitra-profile-preview {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid #dfe7eb;
+}
+.mitra-profile-heading { display: flex; justify-content: space-between; gap: 1rem; align-items: start; }
+.mitra-profile-heading h3, .mitra-reviews h4 { color: var(--color-primary); margin-bottom: .35rem; }
+.mitra-profile-heading p, .mitra-rating small, .mitra-review small { color: var(--color-muted); display: block; font-size: .85rem; }
+.mitra-profile-heading a { display: inline-block; margin-top: .35rem; font-size: .85rem; font-weight: 600; }
+.booking-mitra-profile { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid #dfe7eb; }
+.booking-mitra-profile h3, .booking-reviews h4 { color: var(--color-primary); margin-bottom: .35rem; }
+.booking-mitra-heading { display: flex; justify-content: space-between; gap: 1rem; align-items: start; }
+.booking-mitra-heading p, .booking-mitra-heading small, .booking-review small { color: var(--color-muted); display: block; font-size: .85rem; }
+.booking-mitra-heading a { display: inline-block; margin-top: .35rem; font-size: .85rem; font-weight: 600; }
+.booking-reviews { margin-top: 1rem; }
+.booking-review { border-top: 1px solid #eee; padding-top: .7rem; margin-top: .7rem; }
+.booking-review .review-stars { color: #f59e0b; margin-left: .5rem; }
+.booking-review p { margin-top: .25rem; }
+.mitra-rating { text-align: right; }
+.mitra-rating strong { color: var(--color-primary); font-size: 1.6rem; }
+.mitra-rating span, .review-stars { color: #f59e0b; }
+.mitra-reviews { margin-top: 1rem; }
+.mitra-review { border-top: 1px solid #eee; padding: .7rem 0 0; margin-top: .7rem; }
+.mitra-review .review-stars { margin-left: .5rem; }
+.mitra-review p { margin-top: .25rem; }
+.field-hint { color: var(--color-muted); font-size: .78rem; }
+
 .kategori-card:focus-visible {
   outline: 3px solid rgba(79,134,173,.35);
   outline-offset: 3px;
@@ -281,11 +344,77 @@ body {
 
 .btn-batal:hover { background: #c0392b; }
 
+.partner-orders-section [data-order-action] {
+  min-width: 100px;
+  height: 44px;
+  padding: .6rem .75rem;
+  margin: 0 0 0 .35rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgba(15, 23, 42, .5);
+}
+
+.modal-backdrop[hidden] { display: none; }
+
+.rating-modal {
+  position: relative;
+  width: min(100%, 440px);
+  padding: 2rem;
+  background: #fff;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.rating-modal h2 { color: var(--color-primary); margin: .25rem 0 .5rem; }
+.rating-modal p { color: var(--color-muted); margin-bottom: 1rem; }
+.rating-modal strong { color: var(--color-text); }
+.modal-close { position: absolute; top: .7rem; right: .9rem; border: 0; background: transparent; font-size: 1.6rem; cursor: pointer; }
+.rating-stars { border: 0; display: flex; justify-content: center; gap: .3rem; margin: 1rem 0; }
+.rating-stars label { cursor: pointer; color: #cbd5e1; font-size: 2rem; line-height: 1; }
+.rating-stars input { position: absolute; opacity: 0; }
+.rating-stars label.is-selected { color: #f59e0b; }
+.rating-stars label:has(input:focus-visible) { outline: 2px solid var(--color-accent); }
+.rating-comment { display: block; font-weight: 600; margin-bottom: .35rem; }
+.rating-modal textarea { width: 100%; padding: .65rem; border: 1px solid #ccc; border-radius: var(--radius-sm); resize: vertical; }
+
 .empty-state {
   text-align: center;
   padding: 1.5rem;
   color: var(--color-muted);
 }
+
+.profile-content { max-width: 1000px; }
+.profile-heading { margin-bottom: 1.5rem; }
+.profile-heading h1 { color: var(--color-primary); margin-bottom: .35rem; }
+.profile-heading p:not(.partner-eyebrow) { color: var(--color-muted); }
+.profile-layout { display: grid; grid-template-columns: minmax(280px, 420px) minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+.profile-card { border: 1px solid #e8e1d8; }
+.profile-card h2 { color: var(--color-primary); margin-bottom: 1rem; }
+.profile-card h3 { color: var(--color-primary); font-size: 1rem; margin: 1.3rem 0 .9rem; padding-top: 1rem; border-top: 1px solid #eee; }
+.work-hours { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+.success-message { color: var(--color-success); font-size: .85rem; margin-top: .2rem; min-height: 1em; }
+.rating-summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; }
+.rating-summary strong { color: var(--color-primary); font-size: 2.5rem; line-height: 1; }
+.rating-summary > div:first-child > span { color: var(--color-muted); }
+.rating-summary p { color: var(--color-muted); font-size: .85rem; margin-top: .35rem; }
+.rating-summary-stars { color: #f59e0b; letter-spacing: .1rem; font-size: 1.35rem; }
+.reviews-list { display: grid; gap: .8rem; }
+.review-item { border-top: 1px solid #eee; padding-top: .8rem; }
+.review-heading { display: flex; justify-content: space-between; gap: .75rem; }
+.review-heading span { color: #f59e0b; font-size: .85rem; white-space: nowrap; }
+.review-item small { color: var(--color-muted); }
+.review-item p { margin-top: .4rem; color: var(--color-text); }
+@media (max-width: 760px) { .profile-layout { grid-template-columns: 1fr; } }
 
 /* ============================================
    BOOKING PAGE

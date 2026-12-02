@@ -32,13 +32,28 @@ if ($method === 'GET') {
 
 $data = request_data();
 $name = input_string($data, 'nama_layanan');
-$category = input_string($data, 'kategori');
+$category = strtolower(input_string($data, 'kategori'));
+$categoryAliases = [
+    'servis ac' => 'servis ac',
+    'ac' => 'servis ac',
+    'elektronik / ac' => 'servis ac',
+    'servis pipa' => 'servis pipa',
+    'pipa' => 'servis pipa',
+    'plumbing / perpipaan' => 'servis pipa',
+    'kelistrikan' => 'kelistrikan',
+    'listrik' => 'kelistrikan',
+    'instalasi listrik' => 'kelistrikan',
+    'pertukangan' => 'pertukangan',
+    'pertukangan / bangunan' => 'pertukangan',
+    'bangunan' => 'pertukangan',
+];
+$category = $categoryAliases[$category] ?? '';
 $price = input_string($data, 'harga');
 $description = input_string($data, 'deskripsi');
 $priceIsValid = preg_match('/^\d{1,8}(?:\.\d{1,2})?$/D', $price) === 1;
 if ($method !== 'DELETE' && (
     $name === '' || strlen($name) > 150
-    || $category === '' || strlen($category) > 50
+    || $category === ''
     || !$priceIsValid
     || strlen($description) > 5000
 )) {

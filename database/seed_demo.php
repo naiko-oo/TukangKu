@@ -38,9 +38,12 @@ $accounts = [
 
 $services = [
     ['email' => 'budi.ac@tukangku.local', 'nama_layanan' => 'Servis AC Rumah', 'kategori' => 'servis ac', 'harga' => 85000, 'deskripsi' => 'Pembersihan dan pemeriksaan AC rumah.'],
+    ['email' => 'budi.ac@tukangku.local', 'nama_layanan' => 'Isi Freon AC', 'kategori' => 'servis ac', 'harga' => 150000, 'deskripsi' => 'Pengisian freon dan pemeriksaan tekanan AC rumah.'],
+    ['email' => 'budi.ac@tukangku.local', 'nama_layanan' => 'Servis AC Cuci & Perbaikan', 'kategori' => 'servis ac', 'harga' => 200000, 'deskripsi' => 'Cuci AC sekaligus perbaikan kerusakan ringan.'],
     ['email' => 'sari.pipa@tukangku.local', 'nama_layanan' => 'Perbaikan Pipa Bocor', 'kategori' => 'servis pipa', 'harga' => 100000, 'deskripsi' => 'Perbaikan kebocoran pipa dan keran rumah.'],
     ['email' => 'joko.listrik@tukangku.local', 'nama_layanan' => 'Perbaikan Instalasi Listrik', 'kategori' => 'kelistrikan', 'harga' => 125000, 'deskripsi' => 'Pemeriksaan dan perbaikan instalasi listrik rumah.'],
     ['email' => 'rudi.bangunan@tukangku.local', 'nama_layanan' => 'Perbaikan Rumah Ringan', 'kategori' => 'pertukangan', 'harga' => 150000, 'deskripsi' => 'Pekerjaan kayu, perbaikan dinding, dan perawatan rumah ringan.'],
+    ['email' => 'rudi.bangunan@tukangku.local', 'nama_layanan' => 'Perbaikan Pintu & Plafon', 'kategori' => 'pertukangan', 'harga' => 175000, 'deskripsi' => 'Perbaikan pintu, plafon, dan bagian bangunan ringan.'],
 ];
 
 try {
@@ -73,6 +76,29 @@ try {
             'role' => $account['role'],
         ]);
         $userIds[$account['email']] = (int) $connection->lastInsertId();
+    }
+
+    // Repair demo records created before category/mitra validation existed.
+    $repairServices = [
+        ['nama' => 'Servis AC Rumah', 'email' => 'budi.ac@tukangku.local', 'kategori' => 'servis ac'],
+        ['nama' => 'Isi Freon AC', 'email' => 'budi.ac@tukangku.local', 'kategori' => 'servis ac'],
+        ['nama' => 'Servis AC Cuci & Perbaikan', 'email' => 'budi.ac@tukangku.local', 'kategori' => 'servis ac'],
+        ['nama' => 'Perbaikan Pipa Bocor', 'email' => 'sari.pipa@tukangku.local', 'kategori' => 'servis pipa'],
+        ['nama' => 'Perbaikan Instalasi Listrik', 'email' => 'joko.listrik@tukangku.local', 'kategori' => 'kelistrikan'],
+        ['nama' => 'Instalasi Listrik & MCB', 'email' => 'joko.listrik@tukangku.local', 'kategori' => 'kelistrikan'],
+        ['nama' => 'Perbaikan Rumah Ringan', 'email' => 'rudi.bangunan@tukangku.local', 'kategori' => 'pertukangan'],
+        ['nama' => 'Perbaikan Pintu & Plafon', 'email' => 'rudi.bangunan@tukangku.local', 'kategori' => 'pertukangan'],
+    ];
+    $repairService = $connection->prepare(
+        'UPDATE services SET id_mitra = :mitra, kategori = :kategori
+         WHERE nama_layanan = :nama'
+    );
+    foreach ($repairServices as $service) {
+        $repairService->execute([
+            'mitra' => $userIds[$service['email']],
+            'kategori' => $service['kategori'],
+            'nama' => $service['nama'],
+        ]);
     }
 
     $findService = $connection->prepare(

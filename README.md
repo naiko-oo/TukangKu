@@ -272,7 +272,7 @@ Gunakan akun berikut untuk mencoba alur pelanggan dan mitra/tukang pada lingkung
 | Peran | Nama akun | Email | Password | Layanan demo |
 | :--- | :--- | :--- | :--- | :--- |
 | Pelanggan | Pelanggan Demo | `pelanggan.demo@tukangku.local` | `DemoPelanggan123!` | - |
-| Mitra/Tukang | Budi Teknik | `budi.ac@tukangku.local` | `DemoTukang123!` | Servis AC Rumah |
+| Mitra/Tukang | Budi Teknik | `budi.ac@tukangku.local` | `DemoTukang123!` | Servis AC Rumah, Isi Freon AC, Servis AC Cuci & Perbaikan |
 | Mitra/Tukang | Sari Plumbing | `sari.pipa@tukangku.local` | `DemoTukang123!` | Perbaikan Pipa Bocor |
 | Mitra/Tukang | Joko Listrik | `joko.listrik@tukangku.local` | `DemoTukang123!` | Perbaikan Instalasi Listrik |
 | Mitra/Tukang | Rudi Bangunan | `rudi.bangunan@tukangku.local` | `DemoTukang123!` | Perbaikan Rumah Ringan |

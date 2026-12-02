@@ -16,6 +16,7 @@
     <nav class="navbar-menu">
       <a href="#layanan-saya" class="active">Layanan Saya</a>
       <a href="#pesanan-masuk">Pesanan Masuk</a>
+      <a href="profile.html">Profil</a>
     </nav>
     <a href="../../login.php" class="btn-logout">Logout</a>
   </header>
@@ -24,7 +25,7 @@
     <section class="partner-intro">
       <div>
         <p class="partner-eyebrow">Ruang kerja mitra</p>
-        <h1>Selamat datang kembali</h1>
+        <h1>Selamat datang kembali, <span id="partner-account-name">Mitra</span></h1>
         <p>Kelola layanan dan tanggapi pesanan pelanggan dari satu tempat.</p>
       </div>
       <a class="partner-quick-link" href="#pesanan-masuk">Lihat pesanan masuk</a>
@@ -94,7 +95,13 @@
           </div>
           <div class="form-group">
             <label for="service-category">Kategori</label>
-            <input id="service-category" name="kategori" maxlength="50" required />
+            <select id="service-category" name="kategori" required>
+              <option value="">Pilih kategori</option>
+              <option value="servis ac">Servis AC</option>
+              <option value="servis pipa">Servis Pipa</option>
+              <option value="kelistrikan">Kelistrikan</option>
+              <option value="pertukangan">Pertukangan</option>
+            </select>
             <span class="error" aria-live="polite"></span>
           </div>
           <div class="form-group">

@@ -57,6 +57,29 @@ document.addEventListener('DOMContentLoaded', async () => {
     document.getElementById('layanan-mitra').textContent = service.nama_mitra;
     document.getElementById('layanan-harga').textContent = formatPrice(service.harga);
     document.getElementById('layanan-deskripsi').textContent = service.deskripsi || '-';
+    loadMitraProfile(service.id_mitra);
+  }
+
+  function escapeHtml(value) {
+    return String(value ?? '-').replace(/[&<>"']/g, character => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;'
+    }[character]));
+  }
+
+  async function loadMitraProfile(mitraId) {
+    const container = document.getElementById('booking-mitra-profile');
+    if (!mitraId) return;
+    container.innerHTML = '<h3>Profil Tukang</h3><p class="empty-state">Memuat profil tukang...</p>';
+    try {
+      const result = await requestJson(`mitra/profile.php?id_mitra=${encodeURIComponent(mitraId)}`);
+      const reviews = result.reviews || [];
+      const reviewMarkup = reviews.length
+        ? reviews.slice(0, 3).map(review => `<article class="booking-review"><strong>${escapeHtml(review.nama_pelanggan)}</strong><span class="review-stars">${'★'.repeat(Number(review.nilai))}</span><small>${escapeHtml(review.nama_layanan)}</small><p>${escapeHtml(review.komentar || 'Pelanggan tidak menambahkan komentar.')}</p></article>`).join('')
+        : '<p class="empty-state">Belum ada komentar pelanggan.</p>';
+      container.innerHTML = `<div class="booking-mitra-heading"><div><h3>Profil Tukang</h3><strong>${escapeHtml(result.mitra.nama)}</strong><p>${escapeHtml(result.profile.hari_kerja)} · ${escapeHtml(result.profile.jam_mulai)} - ${escapeHtml(result.profile.jam_selesai)}</p><a href="profile.html?id_mitra=${encodeURIComponent(mitraId)}">Lihat profil lengkap</a></div><div class="mitra-rating"><strong>${Number(result.rating.rata_rata).toLocaleString('id-ID', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}</strong><span>★</span><small>${result.rating.jumlah} rating</small></div></div><div class="booking-reviews"><h4>Komentar pelanggan</h4>${reviewMarkup}</div>`;
+    } catch (error) {
+      container.innerHTML = `<p class="error">${escapeHtml(error.message)}</p>`;
+    }
   }
 
   function selectedService() {
