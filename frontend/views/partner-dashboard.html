@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="../assets/css/style.css" />
   <link rel="stylesheet" href="../assets/css/dashboard.css" />
 </head>
-<body>
+<body class="partner-page">
   <header class="navbar">
     <div class="navbar-brand">
       <span class="brand-icon">🔧</span>
@@ -20,15 +20,70 @@
     <a href="../../login.php" class="btn-logout">Logout</a>
   </header>
 
-  <main class="main-content">
-    <section class="hero">
-      <h1>Kelola Layanan dan Pesanan Anda</h1>
-      <p>Perbarui layanan dan tanggapi pesanan pelanggan.</p>
+  <main class="main-content partner-content">
+    <section class="partner-intro">
+      <div>
+        <p class="partner-eyebrow">Ruang kerja mitra</p>
+        <h1>Selamat datang kembali</h1>
+        <p>Kelola layanan dan tanggapi pesanan pelanggan dari satu tempat.</p>
+      </div>
+      <a class="partner-quick-link" href="#pesanan-masuk">Lihat pesanan masuk</a>
     </section>
 
-    <section class="section-kategori" id="layanan-saya">
-      <h2>Layanan Saya</h2>
-      <div class="card">
+    <section class="partner-stats" aria-label="Ringkasan aktivitas">
+      <article class="partner-stat-card">
+        <span class="partner-stat-label">Pesanan baru</span>
+        <strong id="stat-new-orders">0</strong>
+        <span class="partner-stat-note">Perlu ditanggapi</span>
+      </article>
+      <article class="partner-stat-card">
+        <span class="partner-stat-label">Pesanan aktif</span>
+        <strong id="stat-active-orders">0</strong>
+        <span class="partner-stat-note">Sedang dikerjakan</span>
+      </article>
+      <article class="partner-stat-card">
+        <span class="partner-stat-label">Layanan aktif</span>
+        <strong id="stat-services">0</strong>
+        <span class="partner-stat-note">Tampil ke pelanggan</span>
+      </article>
+    </section>
+
+    <section class="partner-section partner-orders-section" id="pesanan-masuk">
+      <div class="partner-section-heading">
+        <div>
+          <p class="partner-eyebrow">Aktivitas terbaru</p>
+          <h2>Pesanan Masuk</h2>
+        </div>
+        <span class="partner-section-hint">Tanggapi pesanan tepat waktu</span>
+      </div>
+      <div class="table-wrapper">
+        <table class="tabel-riwayat">
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Layanan / Pelanggan</th>
+              <th>Tanggal</th>
+              <th>Alamat</th>
+              <th>Status</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="partner-orders"></tbody>
+        </table>
+        <p id="empty-orders" class="empty-state" hidden>Belum ada pesanan masuk.</p>
+      </div>
+    </section>
+
+    <section class="partner-section" id="layanan-saya">
+      <div class="partner-section-heading">
+        <div>
+          <p class="partner-eyebrow">Katalog Anda</p>
+          <h2>Layanan Saya</h2>
+        </div>
+        <a class="btn-primary" href="#service-form">Tambah layanan</a>
+      </div>
+      <div class="partner-service-layout">
+        <div class="card partner-form-card">
         <h3 id="service-form-title">Tambah Layanan</h3>
         <form id="service-form" novalidate>
           <input type="hidden" name="id_service" />
@@ -56,28 +111,11 @@
           <button type="submit" class="btn-primary">Simpan Layanan</button>
           <button type="button" id="cancel-edit" class="btn-batal" hidden>Batal Edit</button>
         </form>
-      </div>
-      <div id="partner-services" class="kategori-grid" aria-live="polite"></div>
-      <p id="empty-services" class="empty-state" hidden>Belum ada layanan yang ditambahkan.</p>
-    </section>
-
-    <section class="section-riwayat" id="pesanan-masuk">
-      <h2>Pesanan Masuk</h2>
-      <div class="table-wrapper">
-        <table class="tabel-riwayat">
-          <thead>
-            <tr>
-              <th>No</th>
-              <th>Layanan / Pelanggan</th>
-              <th>Tanggal</th>
-              <th>Alamat</th>
-              <th>Status</th>
-              <th>Aksi</th>
-            </tr>
-          </thead>
-          <tbody id="partner-orders"></tbody>
-        </table>
-        <p id="empty-orders" class="empty-state" hidden>Belum ada pesanan masuk.</p>
+        </div>
+        <div class="partner-service-list">
+          <div id="partner-services" class="partner-service-grid" aria-live="polite"></div>
+          <p id="empty-services" class="empty-state" hidden>Belum ada layanan yang ditambahkan.</p>
+        </div>
       </div>
     </section>
   </main>

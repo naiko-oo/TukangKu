@@ -8,6 +8,9 @@ document.addEventListener('DOMContentLoaded', async () => {
   const emptyServices = document.getElementById('empty-services');
   const emptyOrders = document.getElementById('empty-orders');
   const cancelEditButton = document.getElementById('cancel-edit');
+  const newOrdersStat = document.getElementById('stat-new-orders');
+  const activeOrdersStat = document.getElementById('stat-active-orders');
+  const servicesStat = document.getElementById('stat-services');
   let services = [];
 
   async function requestJson(path, options = {}) {
@@ -88,12 +91,15 @@ document.addEventListener('DOMContentLoaded', async () => {
     services = result.data;
     servicesContainer.replaceChildren(...services.map(serviceCard));
     emptyServices.hidden = services.length !== 0;
+    servicesStat.textContent = String(services.length);
   }
 
   async function loadOrders() {
     const result = await requestJson('mitra/orders.php');
     ordersBody.replaceChildren();
     emptyOrders.hidden = result.data.length !== 0;
+    newOrdersStat.textContent = String(result.data.filter(order => order.status === 'pending').length);
+    activeOrdersStat.textContent = String(result.data.filter(order => order.status === 'diterima').length);
 
     result.data.forEach((order, index) => {
       const row = document.createElement('tr');

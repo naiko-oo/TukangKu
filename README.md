@@ -18,6 +18,7 @@
 9. [Wireframe & Rancangan Antarmuka](#-wireframe--rancangan-antarmuka)
 10. [Rekomendasi Struktur Direktori](#-rekomendasi-struktur-direktori)
 11. [Panduan Instalasi & Menjalankan Proyek](#-panduan-instalasi--menjalankan-proyek)
+12. [Akun Demo](#-akun-demo)
 
 ---
 
@@ -259,6 +260,30 @@ tukang-ku/
 ├── index.php                 # Halaman utama / router entry point
 └── README.md                 # Dokumentasi proyek
 ```
+
+---
+
+## 🧪 Akun Demo
+
+Gunakan akun berikut untuk mencoba alur pelanggan dan mitra/tukang pada lingkungan lokal. Sistem ini tidak memiliki kolom username terpisah; nama akun digunakan sebagai identitas tampilan, sedangkan login menggunakan email.
+
+> **Catatan:** Akun berikut hanya untuk demo lokal. Jangan gunakan password ini untuk production.
+
+| Peran | Nama akun | Email | Password | Layanan demo |
+| :--- | :--- | :--- | :--- | :--- |
+| Pelanggan | Pelanggan Demo | `pelanggan.demo@tukangku.local` | `DemoPelanggan123!` | - |
+| Mitra/Tukang | Budi Teknik | `budi.ac@tukangku.local` | `DemoTukang123!` | Servis AC Rumah |
+| Mitra/Tukang | Sari Plumbing | `sari.pipa@tukangku.local` | `DemoTukang123!` | Perbaikan Pipa Bocor |
+| Mitra/Tukang | Joko Listrik | `joko.listrik@tukangku.local` | `DemoTukang123!` | Perbaikan Instalasi Listrik |
+| Mitra/Tukang | Rudi Bangunan | `rudi.bangunan@tukangku.local` | `DemoTukang123!` | Perbaikan Rumah Ringan |
+
+Seeder akun dan layanan demo tersedia di `database/seed_demo.php`. Jalankan dari root project setelah database dibuat:
+
+```bash
+php database/seed_demo.php
+```
+
+Seeder bersifat idempoten, sehingga dapat dijalankan kembali tanpa menggandakan akun atau layanan demo.
 
 ---
 
